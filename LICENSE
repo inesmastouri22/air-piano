@@ -1,0 +1,7 @@
+Copyright (c) 2026 Ines Mastouri. All rights reserved.
+
+You may read this code and run it for yourself. It may not be copied,
+modified, distributed or reused, in whole or in part.
+
+The files in hands/ are MediaPipe Hands by Google and keep their own
+licence, the Apache License 2.0. See hands/LICENSE.
