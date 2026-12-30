@@ -1,0 +1,11 @@
+/* Colours of a piano: lacquer, ivory, felt and brass */
+:root{--lac:#12100f;--lac2:#211d1b;--line:#3d3632;--iv:#f6f0e4;--dim:#b9aea1;--felt:#c4242f;--brass:#e2b95b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--lac);color:var(--iv);color-scheme:dark;font:16px/1.45 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit;background:var(--lac2);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--dim)}:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button.go{background:var(--felt);border-color:var(--felt);font-weight:600}
+[aria-pressed=true]{background:var(--iv);color:var(--lac);border-color:var(--iv)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
