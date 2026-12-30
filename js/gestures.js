@@ -23,3 +23,14 @@ export class TapDetector {
     return { x: this.rest.x };
   }
 }
+
+// A pinch closes when thumb and index touch, and must open again before the next one.
+export class PinchDetector {
+  constructor() { this.open = false; }
+  update(x, gap, palm) {
+    const g = gap / palm;
+    if (g > .36) this.open = true;
+    else if (g < .22 && this.open) { this.open = false; return { x }; }
+    return null;
+  }
+}
