@@ -71,3 +71,12 @@ export function drawKeys(c, board, { lit, aimed, wanted, names, now, seeThrough 
   for (let m = board.lo; m <= board.hi; m++) if (isBlack(m)) key(m);
   c.fillStyle = COLOR.felt; c.fillRect(board.pad, board.top - 5, board.width - 2 * board.pad, 6);
 }
+
+export function drawHands(c, hands, tips) {
+  for (const p of hands) {
+    c.strokeStyle = '#ffffffcc'; c.lineWidth = 2; c.beginPath();
+    for (const [a, b] of BONES) { c.moveTo(p[a].x, p[a].y); c.lineTo(p[b].x, p[b].y); }
+    c.stroke();
+    p.forEach((q, i) => { const tip = tips.includes(i); c.fillStyle = tip ? COLOR.finger : '#fff'; c.beginPath(); c.arc(q.x, q.y, tip ? 8 : 3, 0, 7); c.fill(); });
+  }
+}
