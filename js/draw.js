@@ -26,3 +26,26 @@ export function drawBackground(c, W, H, top, video) {
   c.fillStyle = '#ffffff0a';
   c.beginPath(); c.moveTo(W * .55, 0); c.lineTo(W * .8, 0); c.lineTo(W * .5, top); c.lineTo(W * .25, top); c.fill();
 }
+
+// Where a falling note is on screen. Also used to find a clicked note.
+export function noteBox(board, lesson, note) {
+  const beat = board.top / BEATS_SHOWN, r = keyRect(board, note.midi), h = note.beats * beat - 5;
+  return { x: r.x + r.w * .12, y: board.top - (note.at - lesson.time) * beat - h, w: r.w * .76, h };
+}
+
+export function drawNotes(c, W, board, lesson, names) {
+  c.save(); c.beginPath(); c.rect(0, 0, W, board.top); c.clip();
+  for (const n of lesson.notes) {
+    if (n.state === 1) continue;
+    const b = noteBox(board, lesson, n), next = n === lesson.next && lesson.running, black = isBlack(n.midi);
+    if (b.y + b.h < 0 || b.y > board.top) continue;
+    c.fillStyle = n.state === 2 ? COLOR.missed : next ? COLOR.brass : black ? COLOR.felt : COLOR.ivory;
+    box(c, b.x, b.y, b.w, b.h, 7);
+    if (b.h > 18 && names !== 'off') {
+      c.fillStyle = black && !next ? '#fff' : COLOR.lacquer;
+      c.font = `600 ${Math.min(15, b.w * .5)}px ${FONT}`; c.textAlign = 'center';
+      c.fillText(label(n.midi, names), b.x + b.w / 2, b.y + b.h - 7);
+    }
+  }
+  c.restore();
+}
