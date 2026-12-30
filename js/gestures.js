@@ -34,3 +34,20 @@ export class PinchDetector {
     return null;
   }
 }
+
+// Keeps the same identity for a hand between frames, matched by where its wrist was.
+export class HandTracks {
+  constructor(maxJump, keep = .3) { this.maxJump = maxJump; this.keep = keep; this.tracks = []; }
+  match(wrists, time) {
+    this.tracks = this.tracks.filter(t => time - t.time < this.keep);
+    const free = new Set(this.tracks);
+    return wrists.map(w => {
+      let best = null, distance = this.maxJump;
+      for (const t of free) { const d = Math.hypot(t.x - w.x, t.y - w.y); if (d < distance) { best = t; distance = d; } }
+      if (best) free.delete(best);
+      else this.tracks.push(best = { data: {} });
+      Object.assign(best, { x: w.x, y: w.y, time });
+      return best.data;
+    });
+  }
+}
