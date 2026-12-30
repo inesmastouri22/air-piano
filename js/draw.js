@@ -80,3 +80,13 @@ export function drawHands(c, hands, tips) {
     p.forEach((q, i) => { const tip = tips.includes(i); c.fillStyle = tip ? COLOR.finger : '#fff'; c.beginPath(); c.arc(q.x, q.y, tip ? 8 : 3, 0, 7); c.fill(); });
   }
 }
+
+export function drawSparks(c, sparks, dt) {
+  for (let i = sparks.length; i--;) {
+    const s = sparks[i];
+    if ((s.life -= dt * 2) <= 0) { sparks.splice(i, 1); continue; }
+    s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 320 * dt;
+    c.globalAlpha = s.life; c.fillStyle = COLOR.brass; c.fillRect(s.x, s.y, 3, 3);
+  }
+  c.globalAlpha = 1;
+}
