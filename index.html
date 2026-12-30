@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Air piano tutor</title>
+<meta name="claude:search" content="An air piano played with a webcam: hand tracking follows your fingers and plays a virtual piano drawn over the camera picture. Famous melodies such as Für Elise and Ode to Joy fall toward the keys as step-by-step lessons with listen, learn and play-along modes. Black lacquer, ivory keys and red felt. Also works by touch, mouse or keyboard, like a falling-notes piano game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/layout.css">
+</head><body>
+<div id="app"><main>
+<header><h1>Air piano</h1><span id="now"></span></header>
+<div id="stage"><canvas id="cv" aria-label="Piano keyboard with falling notes"></canvas>
+<div id="log" hidden></div>
+<div id="card" role="status"></div></div>
+<div id="bar">
+<div class="seg" id="modes" role="group" aria-label="Mode">
+<button data-mode="listen">Listen</button><button data-mode="learn">Learn</button><button data-mode="play">Play along</button><button data-mode="free">Free play</button></div>
+<button class="go" id="go">Start</button><button id="cam">Turn on camera</button>
+</div></main>
+<aside>
+<h2>Pieces</h2><div id="songs"></div>
+<h2>Practise</h2><div id="parts"></div>
+<h2>Settings</h2>
+<label for="style">How the camera plays a key<select id="style"><option value="one">Tap with an index finger</option><option value="all">Tap with any finger</option><option value="pinch">Pinch thumb and index</option></select></label>
+<label for="tap">Tap sensitivity (right: a light tap is enough)<input type="range" id="tap" min="1" max="9" step="1"></label>
+<label for="speed"><span>Speed <span id="speedValue"></span></span><input type="range" id="speed" min="40" max="120" step="5"></label>
+<label for="names">Names on keys<select id="names"><option value="abc">C D E</option><option value="do">Do Ré Mi</option><option value="off">Hidden</option></select></label>
+<label class="ck" for="assist"><input type="checkbox" id="assist"> Aim assist: a near miss counts as the right key</label>
+</aside></div>
+<video id="vid" playsinline muted hidden></video>
+<script src="hands/hands.js"></script>
+<script type="module" src="js/main.js"></script>
+</body></html>
