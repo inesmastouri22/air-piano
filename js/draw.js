@@ -49,3 +49,25 @@ export function drawNotes(c, W, board, lesson, names) {
   }
   c.restore();
 }
+
+// `lit` is a map of midi to { until, color }. `aimed` holds the keys fingers are over. `wanted` is the key to play next.
+export function drawKeys(c, board, { lit, aimed, wanted, names, now, seeThrough }) {
+  const key = m => {
+    const r = keyRect(board, m), black = isBlack(m), on = lit.get(m)?.until > now, want = m === wanted;
+    c.globalAlpha = seeThrough && !on && !want ? (black ? .88 : .72) : 1;
+    c.fillStyle = on ? lit.get(m).color : want ? (black ? '#b98f35' : '#f3dca4') : black ? '#171412' : COLOR.ivory;
+    box(c, r.x + 1, r.y, r.w - 2, r.h - (on ? 0 : 4), [0, 0, 5, 5]);
+    if (!on) { c.fillStyle = black ? '#ffffff1c' : '#0000001c'; if (black) c.fillRect(r.x + 4, r.y, r.w - 8, r.h - 14); else c.fillRect(r.x + 1, r.y + r.h - 12, r.w - 2, 6); }
+    c.globalAlpha = 1;
+    if (names !== 'off' && (!black || want)) {
+      c.fillStyle = black ? '#fff' : '#3a302b';
+      c.font = `600 ${Math.max(11, Math.min(18, r.w * .36))}px ${FONT}`; c.textAlign = 'center';
+      c.fillText(label(m, names), r.x + r.w / 2, r.y + r.h - 20);
+    }
+    if (want) { c.fillStyle = COLOR.felt; c.beginPath(); c.arc(r.x + r.w / 2, r.y + r.h * (black ? .42 : .7) - 6, Math.min(9, r.w * .2), 0, 7); c.fill(); }
+    if (aimed.has(m)) { c.strokeStyle = COLOR.finger; c.lineWidth = 4; c.beginPath(); c.roundRect(r.x + 3, r.y + 3, r.w - 6, r.h - 9, 5); c.stroke(); }
+  };
+  board.whites.forEach(key);
+  for (let m = board.lo; m <= board.hi; m++) if (isBlack(m)) key(m);
+  c.fillStyle = COLOR.felt; c.fillRect(board.pad, board.top - 5, board.width - 2 * board.pad, 6);
+}
