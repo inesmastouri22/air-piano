@@ -5,7 +5,8 @@ import twinkle from './twinkle.js';
 import birthday from './happy-birthday.js';
 import canon from './canon-in-d.js';
 import swan from './swan-lake.js';
+import green from './greensleeves.js';
 
 // In order of difficulty
-export const SONGS = [jingle, ode, twinkle, birthday, canon, swan]
+export const SONGS = [jingle, ode, twinkle, birthday, canon, swan, green]
   .map(song => ({ ...song, parts: parseScore(song.score) }));
